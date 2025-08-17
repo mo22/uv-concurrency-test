@@ -1,0 +1,28 @@
+version = 1
+revision = 3
+requires-python = ">=3.12"
+
+[[package]]
+name = "pkg1"
+version = "0.1.0"
+source = { directory = "pkg1" }
+
+[[package]]
+name = "pkg2"
+version = "0.1.0"
+source = { directory = "pkg2" }
+
+[[package]]
+name = "uv-concurrency-test"
+version = "0.1.0"
+source = { virtual = "." }
+dependencies = [
+    { name = "pkg1" },
+    { name = "pkg2" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "pkg1", directory = "pkg1" },
+    { name = "pkg2", directory = "pkg2" },
+]
